@@ -104,6 +104,22 @@ footer{border-top:1.5px solid var(--ink);padding:40px 0 56px;margin-top:40px}
 footer .big{font-size:clamp(24px,3vw,32px);font-weight:800;font-variation-settings:"wdth" 118;margin:0 0 12px}
 footer small{display:block;margin-top:28px;color:var(--steel)}
 
+
+/* Gece modu */
+[data-theme="dark"]{
+  --film:#111B28; --paper:#182434; --ink:#E2E8EF; --steel:#9AA9BB; --line:#2B3A4E; --code:#0C1520;
+  color-scheme:dark;
+}
+[data-theme="dark"] .frame{background:#DCE3EA;border-color:#2B3A4E;filter:brightness(.9)}
+[data-theme="dark"] .shots img,[data-theme="dark"] #konser img{filter:brightness(.88)}
+[data-theme="dark"] .status{color:#142338;border-color:#142338}
+[data-theme="dark"] details.code{border-color:var(--line)}
+.theme-toggle{position:absolute;top:24px;right:24px;display:flex;align-items:center;gap:8px;font:600 15px var(--wide);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:20px;padding:6px 14px;cursor:pointer}
+.theme-toggle:hover{border-color:var(--signal)}
+.theme-toggle svg{width:16px;height:16px}
+.top{position:relative}
+@media (max-width:520px){.theme-toggle{top:12px;right:16px}}
+
 @media (max-width:860px){
   .project-head{grid-template-columns:1fr;gap:28px}
   .chain{grid-template-columns:1fr 1fr;row-gap:28px}
@@ -122,10 +138,19 @@ footer small{display:block;margin-top:28px;color:var(--steel)}
   .chain::after{animation:none;left:calc(100% - 10px)}
 }
 </style>
+<script>
+(function(){var t;try{t=localStorage.getItem("tema")}catch(e){}
+if(!t)t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+document.documentElement.setAttribute("data-theme",t)})();
+</script>
 </head>
 <body>
 
 <header class="wrap top">
+  <button class="theme-toggle" type="button" aria-pressed="false" id="tema">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <span>Gece modu</span>
+  </button>
   <h1 class="name">Kutay Serhat<br>Öztürk</h1>
   <p class="role">Kırıkkale Üniversitesi'nde bilgisayar mühendisliği öğrencisiyim. Sensörden kullanıcıya kadar bütün zinciri kurmayı seviyorum: veriyi toplayan donanımı, karar veren yazılımı ve insanların kullandığı uygulamayı.</p>
   <nav class="links" aria-label="İletişim">
@@ -539,6 +564,17 @@ private static CoreWebView2WebResourceResponse ServeEmbedded(CoreWebView2Environ
 <script src="js/highlight.min.js"></script>
 <script>
 try { hljs.highlightAll(); } catch (e) {}
+(function(){
+  var b=document.getElementById("tema"), r=document.documentElement;
+  function yansit(){var d=r.getAttribute("data-theme")==="dark";
+    b.setAttribute("aria-pressed",d?"true":"false");
+    b.querySelector("span").textContent=d?"Gündüz modu":"Gece modu";}
+  yansit();
+  b.addEventListener("click",function(){
+    var y=r.getAttribute("data-theme")==="dark"?"light":"dark";
+    r.setAttribute("data-theme",y); try{localStorage.setItem("tema",y)}catch(e){}
+    yansit();});
+})();
 </script>
 </body>
 </html>
