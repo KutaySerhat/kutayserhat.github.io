@@ -1,95 +1,544 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kutay Serhat Öztürk | Computer Engineering Portfolio</title>
-    <style>
-        :root { --primary: #2563eb; --dark: #0f172a; --bg: #f8fafc; --card-bg: #ffffff; }
-        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; line-height: 1.6; margin: 0; color: var(--dark); background: var(--bg); }
-        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
-        header { text-align: center; padding: 80px 0; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: white; border-radius: 0 0 50px 50px; }
-        .profile-title { font-size: 2.8em; margin: 0; letter-spacing: -1px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-top: 30px; }
-        .card { background: var(--card-bg); padding: 25px; border-radius: 16px; border: 1px solid #e2e8f0; transition: all 0.3s ease; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
-        .card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); border-color: var(--primary); }
-        .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 4px 12px; border-radius: 8px; font-size: 0.75em; font-weight: 700; margin-bottom: 10px; text-transform: uppercase; }
-        .section-title { font-size: 1.8em; margin-top: 60px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; display: flex; align-items: center; }
-        
-        /* İkon ve Başlık Güncellemeleri */
-        .section-title::before { content: '💻'; margin-right: 15px; }
-        .academic::before { content: '🎓'; }
-        .system::before { content: '⚙️'; }
-        
-        footer { text-align: center; margin-top: 80px; padding-bottom: 40px; color: #64748b; }
-        .contact-links a { color: #38bdf8; text-decoration: none; margin: 0 10px; font-weight: bold; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kutay Serhat Öztürk | Bilgisayar Mühendisliği Portfolyosu</title>
+<meta name="description" content="Kutay Serhat Öztürk: otonom İHA yazılımı, gömülü sistemler, web ve masaüstü uygulamaları. Kırıkkale Üniversitesi Bilgisayar Mühendisliği.">
+<meta property="og:title" content="Kutay Serhat Öztürk | Portfolyo">
+<meta property="og:description" content="Otonom İHA yazılımı, gömülü sistemler, web ve masaüstü uygulamaları.">
+<meta property="og:image" content="https://kutayserhat.dev/img/retro-konser.webp">
+<meta property="og:url" content="https://kutayserhat.dev">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --film:#EEF2F5; --paper:#F8FAFB; --ink:#142338; --steel:#5E6E82; --line:#C9D3DE;
+  --signal:#F2B705; --code:#172334; --codeline:#22324A;
+  --wide:"Archivo",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--film);color:var(--ink);font-family:var(--wide);font-size:17px;line-height:1.6;font-variation-settings:"wdth" 100}
+a{color:inherit}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:2px}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* Üst kısım */
+.top{padding-top:72px;padding-bottom:40px}
+.name{font-size:clamp(44px,8vw,96px);line-height:.95;margin:0;font-weight:800;font-variation-settings:"wdth" 125;letter-spacing:-.02em}
+.role{font-size:clamp(18px,2.2vw,22px);margin:18px 0 0;color:var(--steel);max-width:62ch}
+.links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-weight:600}
+.links a{text-decoration:none;border-bottom:2px solid var(--line);padding-bottom:2px}
+.links a:hover{border-color:var(--signal)}
+
+/* Sinyal zinciri */
+.chain{list-style:none;padding:0;margin:48px 0 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative}
+.chain::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:var(--ink)}
+.chain::after{content:"";position:absolute;left:0;top:23px;width:10px;height:10px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px rgba(242,183,5,.25);animation:run 3.2s cubic-bezier(.6,.05,.3,1) .4s 1 both}
+@keyframes run{from{left:0}to{left:calc(100% - 10px)}}
+.stage{position:relative;padding-right:18px}
+.stage .dot{width:18px;height:18px;border:2px solid var(--ink);background:var(--film);border-radius:50%;margin:19px 0 14px;position:relative;z-index:1}
+.stage:last-child .dot{background:var(--ink)}
+.stage h2{font-size:20px;margin:0;font-variation-settings:"wdth" 112}
+.stage p{margin:4px 0 8px;color:var(--steel);font-size:15px}
+.stage ul{list-style:none;margin:0;padding:0;font-size:15px}
+.stage li a{text-decoration:none;font-weight:600}
+.stage li a:hover{text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:3px}
+.chain-note{color:var(--steel);font-size:14px;margin:0 0 8px}
+
+/* Proje bölümleri */
+.project{padding:72px 0;border-top:1px solid var(--line)}
+.project-head{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:start}
+.project h3{font-size:clamp(28px,3.6vw,40px);line-height:1.05;margin:0 0 6px;font-weight:800;font-variation-settings:"wdth" 118;letter-spacing:-.01em}
+.context{color:var(--steel);margin:0 0 18px;font-size:16px}
+.status{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border:1.5px solid var(--ink);border-radius:20px;margin-left:6px;vertical-align:middle;background:var(--signal)}
+.project p{margin:0 0 14px;max-width:60ch}
+.project ul.did{padding-left:18px;margin:0 0 18px}
+.project ul.did li{margin-bottom:6px}
+.tech{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tech li{font-size:13.5px;padding:3px 10px;background:var(--paper);border:1px solid var(--line);border-radius:4px}
+figure{margin:0}
+.frame{background:var(--paper);border:1.5px solid var(--ink);padding:14px}
+figcaption{font-size:14px;color:var(--steel);margin-top:10px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shots img{border:1.5px solid var(--ink);background:#fff;width:100%}
+.shots .phone{aspect-ratio:9/15;object-fit:cover;object-position:top}
+.shots .wide{grid-column:span 2}
+.stack{display:grid;gap:18px}
+svg text{font-family:var(--wide)}
+.frame{overflow-x:auto}
+@media (max-width:620px){.frame svg{min-width:560px}}
+.live{display:inline-block;margin-top:6px;font-weight:700;text-decoration:none;border-bottom:3px solid var(--signal)}
+
+/* Kod */
+details.code{margin-top:28px;border:1.5px solid var(--ink);background:var(--code);color:#DCE4EE}
+details.code summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:700;background:var(--paper);color:var(--ink);display:flex;justify-content:space-between;gap:12px}
+details.code summary::-webkit-details-marker{display:none}
+details.code summary::after{content:"Göster";font-weight:600;color:var(--steel)}
+details.code[open] summary::after{content:"Gizle"}
+details.code summary span{font-weight:400;color:var(--steel)}
+.code-note{padding:14px 18px 0;margin:0;font-size:14.5px;color:#A9B7C8;max-width:none}
+pre{margin:0;padding:16px 18px 20px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.6;tab-size:2}
+pre code.hljs{background:none;padding:0}
+.hljs-keyword,.hljs-built_in{color:#F2B705}
+.hljs-string{color:#9FD8A3}
+.hljs-number,.hljs-literal{color:#F59E8B}
+.hljs-comment{color:#6F829A;font-style:italic}
+.hljs-title,.hljs-title.function_{color:#8FC6FF}
+.hljs-type,.hljs-class{color:#C9A8FF}
+.hljs-attr,.hljs-property{color:#DCE4EE}
+
+/* Küçük projeler ve beceriler */
+.minor{display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px;margin-top:8px}
+.minor div{padding:18px 0;border-bottom:1px solid var(--line)}
+.minor h4{margin:0 0 4px;font-size:19px;font-variation-settings:"wdth" 110}
+.minor p{margin:0;color:var(--steel);font-size:15.5px}
+.skills{display:grid;grid-template-columns:200px 1fr;gap:10px 28px;margin:24px 0 0}
+.skills dt{font-weight:700}
+.skills dd{margin:0;color:var(--steel)}
+.section-h{font-size:clamp(26px,3vw,34px);margin:0 0 6px;font-weight:800;font-variation-settings:"wdth" 118}
+footer{border-top:1.5px solid var(--ink);padding:40px 0 56px;margin-top:40px}
+footer .big{font-size:clamp(24px,3vw,32px);font-weight:800;font-variation-settings:"wdth" 118;margin:0 0 12px}
+footer small{display:block;margin-top:28px;color:var(--steel)}
+
+@media (max-width:860px){
+  .project-head{grid-template-columns:1fr;gap:28px}
+  .chain{grid-template-columns:1fr 1fr;row-gap:28px}
+  .chain::before,.chain::after{display:none}
+  .minor{grid-template-columns:1fr}
+  .skills{grid-template-columns:1fr;gap:2px}
+  .skills dd{margin-bottom:12px}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .top{padding-top:48px}
+  .chain{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .chain::after{animation:none;left:calc(100% - 10px)}
+}
+</style>
 </head>
 <body>
 
-<header>
-    <div class="container">
-        <h1 class="profile-title">Kutay Serhat Öztürk</h1>
-        <p style="font-size: 1.2em; opacity: 0.9;">Bilgisayar Mühendisliği Öğrenci | Kırıkkale Üniversitesi</p>
-        <div class="contact-links">
-            <a href="https://github.com/KutaySerhat" target="_blank">GitHub</a> • 
-            <a href="mailto:iletisim@kutayserhat.dev">iletisim@kutayserhat.dev</a> •
-            <a href="https://www.linkedin.com/in/kutayserhat-ozturk" target="_blank">LinkedIn</a>
-        </div>
-    </div>
+<header class="wrap top">
+  <h1 class="name">Kutay Serhat<br>Öztürk</h1>
+  <p class="role">Kırıkkale Üniversitesi'nde bilgisayar mühendisliği öğrencisiyim. Sensörden kullanıcıya kadar bütün zinciri kurmayı seviyorum: veriyi toplayan donanımı, karar veren yazılımı ve insanların kullandığı uygulamayı.</p>
+  <nav class="links" aria-label="İletişim">
+    <a href="mailto:iletisim@kutayserhat.dev">iletisim@kutayserhat.dev</a>
+    <a href="https://github.com/KutaySerhat" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/kutayserhat-ozturk" target="_blank" rel="noopener">LinkedIn</a>
+  </nav>
+
+  <ol class="chain" aria-label="Projelerin çalıştığı katmanlar">
+    <li class="stage"><div class="dot"></div><h2>Algıla</h2><p>Sensör, kamera, encoder</p>
+      <ul><li><a href="#ika">İnsansız Kara Aracı</a></li><li><a href="#atolye">Gömülü atölye</a></li></ul></li>
+    <li class="stage"><div class="dot"></div><h2>İşle</h2><p>Mikrodenetleyici ve gerçek zamanlı veri</p>
+      <ul><li><a href="#ika">ODrive motor kontrolü</a></li><li><a href="#akademik">Eşzamanlı veri işleme</a></li></ul></li>
+    <li class="stage"><div class="dot"></div><h2>Karar ver</h2><p>Otonom görev ve çıkarım</p>
+      <ul><li><a href="#siha">SİHA otonom kaçış</a></li><li><a href="#kumarolcer">Bulanık çıkarım motoru</a></li></ul></li>
+    <li class="stage"><div class="dot"></div><h2>Kullanıcıya ulaştır</h2><p>Web, masaüstü, veritabanı</p>
+      <ul><li><a href="#kumarolcer">KUMARÖLÇER</a></li><li><a href="#konser">Retro Konser Simülatörü</a></li><li><a href="#sql">SQL çalışmaları</a></li></ul></li>
+  </ol>
+  <p class="chain-note">Bir katmana tıklayarak o katmandaki projeye gidebilirsiniz.</p>
 </header>
 
-<div class="container">
+<main>
 
-    <h2 class="section-title">Öne Çıkan Projeler</h2>
-    <div class="grid">
-        <div class="card">
-            <span class="badge">PYTHON / AUTONOMOUS</span>
-            <h3>SİHA Otonom Kaçış Sistemi</h3>
-            <p>Tehdit algılama tabanlı, gerçek zamanlı veri işleme ve otonom manevra kararları alan bir kontrol katmanı geliştiriyorum. Linux tabanlı sistemlerde performans optimizasyonu sağlıyorum.</p>
+<!-- SİHA -->
+<section class="project" id="siha">
+  <div class="wrap project-head">
+    <div>
+      <h3>SİHA Otonom Kaçış Sistemi <span class="status">Devam ediyor</span></h3>
+      <p class="context">TEKNOFEST Savaşan İHA, sabit kanat kategorisi. Göktigin takımında otonom ve aerodinamik yazılımdan sorumluyum.</p>
+      <p>Uçağın telemetri ve kamera verisinden tehdidi algılayıp, gerçek zamanlı olarak hangi manevrayla kaçacağına karar veren kontrol katmanını yazıyorum. Kararı otopilota komut olarak iletiyor, sonucu yine telemetriden okuyoruz.</p>
+      <ul class="did">
+        <li>Otonom görev mantığını katman katman geliştirip her katmanı simülasyonda (SITL) deniyorum.</li>
+        <li>Görev bilgisayarında Linux üzerinde performans optimizasyonu yapıyorum.</li>
+        <li>Kritik Tasarım Raporu ve takımın teknik dokümantasyonunda yer aldım.</li>
+      </ul>
+      <ul class="tech"><li>Python</li><li>Linux</li><li>SITL</li><li>Otopilot</li><li>Gerçek zamanlı veri</li></ul>
+    </div>
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 640 330" role="img" aria-label="SİHA otonom kaçış karar döngüsü şeması">
+          <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#142338"/></marker></defs>
+          <rect x="8" y="8" width="624" height="314" fill="none" stroke="#5E6E82" stroke-dasharray="6 5"/>
+          <text x="22" y="32" font-size="13" fill="#5E6E82">Simülasyon ortamı (SITL): her katman önce burada test edilir</text>
+          <g font-size="14" fill="#142338">
+            <rect x="30" y="70" width="130" height="64" fill="#F8FAFB" stroke="#142338" stroke-width="1.5"/>
+            <text x="95" y="98" text-anchor="middle" font-weight="700">Telemetri</text><text x="95" y="118" text-anchor="middle" font-size="12" fill="#5E6E82">konum, hız, kamera</text>
+            <rect x="250" y="70" width="140" height="64" fill="#F8FAFB" stroke="#142338" stroke-width="1.5"/>
+            <text x="320" y="98" text-anchor="middle" font-weight="700">Tehdit algılama</text><text x="320" y="118" text-anchor="middle" font-size="12" fill="#5E6E82">rakip yakınlığı, yön</text>
+            <rect x="480" y="70" width="130" height="64" fill="#F2B705" stroke="#142338" stroke-width="1.5"/>
+            <text x="545" y="98" text-anchor="middle" font-weight="700">Kaçış kararı</text><text x="545" y="118" text-anchor="middle" font-size="12">manevra seçimi</text>
+            <rect x="480" y="210" width="130" height="64" fill="#F8FAFB" stroke="#142338" stroke-width="1.5"/>
+            <text x="545" y="238" text-anchor="middle" font-weight="700">Otopilot</text><text x="545" y="258" text-anchor="middle" font-size="12" fill="#5E6E82">komutu uygular</text>
+            <rect x="250" y="210" width="140" height="64" fill="#142338" stroke="#142338" stroke-width="1.5"/>
+            <text x="320" y="246" text-anchor="middle" font-weight="700" fill="#F8FAFB">İHA</text>
+          </g>
+          <g stroke="#142338" stroke-width="1.6" fill="none" marker-end="url(#a1)">
+            <path d="M160 102H246"/><path d="M390 102H476"/><path d="M545 134V206"/><path d="M480 242H394"/><path d="M250 242H95V138"/>
+          </g>
+          <text x="440" y="178" font-size="12" fill="#5E6E82">manevra komutu</text>
+          <text x="112" y="262" font-size="12" fill="#5E6E82">yeni durum</text>
+        </svg>
+      </div>
+      <figcaption>Şekil 1. Karar döngüsü: algıla, karar ver, uygula, sonucu yeniden ölç. Takım kodu yarışma sürecinde paylaşılmadığı için burada yalnızca mimari yer alıyor.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- KUMARÖLÇER -->
+<section class="project" id="kumarolcer">
+  <div class="wrap project-head">
+    <div>
+      <h3>KUMARÖLÇER</h3>
+      <p class="context">TEKNOFEST 2026, Sirius takımı. Telefona kurulabilen web uygulaması (PWA).</p>
+      <p>Mobil oyunlardaki kumar benzeri mekanikleri (şans kutuları, çekilişler, süreli teklifler) ölçüp oyuna A ile E arasında bir etiket veren bir uygulama. Sloganımız: çocuğu değil, oyunu ölçüyoruz. Gençler oyun ekranını tarıyor, veliler sonuçları kendi telefonundan takip ediyor.</p>
+      <ul class="did">
+        <li>Ekran, nesne tespiti, ROI-OCR, bulanık çıkarım ve etiket adımlarından oluşan hattı kurduk.</li>
+        <li>Altı boyutu (şans, bedel, ödül, karanlık desen, tekrar, şeffaflık) 32 kurallı bir Sugeno çıkarım motoruyla tek bir indekse çeviriyor.</li>
+        <li>OCR cihazın içinde çalışıyor: yalnızca tespit edilen kutuların içi okunuyor, kişisel veri toplanmıyor.</li>
+        <li>GitHub Pages'te yayınlayıp stantta QR kodla ziyaretçilere sunduk.</li>
+      </ul>
+      <ul class="tech"><li>JavaScript</li><li>PWA</li><li>Tesseract.js</li><li>Bulanık mantık</li><li>GitHub Pages</li></ul>
+      <a class="live" href="https://kutayserhat.github.io/Kumarolcer/" target="_blank" rel="noopener">Uygulamayı aç</a>
+    </div>
+    <div class="stack">
+      <figure>
+        <div class="shots">
+          <img class="phone" src="img/kumarolcer-giris.webp" alt="KUMARÖLÇER giriş ekranı: genç ve veli girişi" loading="lazy" width="800" height="1260">
+          <img class="phone" src="img/kumarolcer-tarama.webp" alt="Örnek oyun ekranında tespit edilen kutular ve tarama adımları" loading="lazy" width="760" height="1790">
+          <img class="wide" src="img/kumarolcer-indeks.webp" alt="Kumarlaşma indeksi sonucu: 74, D etiketi" loading="lazy" width="736" height="405">
         </div>
+        <figcaption>Şekil 2. Giriş, örnek oyunda tespit edilen kutular ve sonuç. Oyun ekranı telif nedeniyle ekipçe çizilmiş özgün bir temsildir.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame">
+          <svg viewBox="0 0 640 96" role="img" aria-label="Tarama hattı: ekran, nesne tespiti, ROI-OCR, bulanık çıkarım, etiket">
+            <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#142338"/></marker></defs>
+            <g font-size="13.5" font-weight="700" fill="#142338" text-anchor="middle">
+              <rect x="4" y="24" width="96" height="48" fill="#F8FAFB" stroke="#142338" stroke-width="1.5"/><text x="52" y="53">Ekran</text>
+              <rect x="134" y="24" width="112" height="48" fill="#F8FAFB" stroke="#142338" stroke-width="1.5"/><text x="190" y="53">Nesne tespiti</text>
+              <rect x="280" y="24" width="96" height="48" fill="#F8FAFB" stroke="#142338" stroke-width="1.5"/><text x="328" y="53">ROI-OCR</text>
+              <rect x="410" y="24" width="112" height="48" fill="#F2B705" stroke="#142338" stroke-width="1.5"/><text x="466" y="53">Bulanık çıkarım</text>
+              <rect x="556" y="24" width="80" height="48" fill="#142338" stroke="#142338" stroke-width="1.5"/><text x="596" y="53" fill="#F8FAFB">A–E</text>
+            </g>
+            <g stroke="#142338" stroke-width="1.6" marker-end="url(#a2)"><path d="M100 48H130"/><path d="M246 48H276"/><path d="M376 48H406"/><path d="M522 48H552"/></g>
+          </svg>
+        </div>
+        <figcaption>Şekil 3. Tarama hattı.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="wrap">
+    <details class="code">
+      <summary>Sıfırıncı derece Sugeno çıkarımı <span>JavaScript</span></summary>
+      <p class="code-note">Her kuralın ateşlenme gücü, koşullarındaki üyelik derecelerinin en küçüğü. İndeks, kural çıktılarının bu güçlerle ağırlıklı ortalaması: Σ(w·z) / Σw.</p>
+<pre><code class="language-javascript">// Yamuk üyelik fonksiyonu ve üç dilsel terim: Düşük, Orta, Yüksek
+const trap = (x, a, b, c, d) =>
+  Math.max(0, Math.min(a === b ? 1 : (x - a) / (b - a), 1, c === d ? 1 : (d - x) / (d - c)));
+const MF = { D: x => trap(x, -1, 0, 20, 50), O: x => trap(x, 20, 50, 50, 80), Y: x => trap(x, 50, 80, 100, 101) };
+
+// Kural örnekleri: [koşullar, çıktı z]  (toplam 32 kural)
+const RULES = [
+  [{ S: 'Y', B: 'Y' }, 78],          // şans yüksek VE bedel yüksek
+  [{ S: 'Y', B: 'Y', K: 'Y' }, 84],  // ... VE karanlık desen yüksek
+  [{ S: 'D', B: 'D' }, 14],
+  // ...
+];
+
+function sugeno(dv) {
+  const x = { S: dv["Şans"], B: dv["Bedel"], O: dv["Ödül"],
+              K: dv["Karanlık desen"], T: dv["Tekrar"], F: dv["Şeffaflık (ters)"] };
+  let num = 0, den = 0; const fired = [];
+  RULES.forEach(([c, z], i) => {
+    let w = 1; for (const k in c) w = Math.min(w, MF[c[k]](x[k]));
+    if (w > 0.005) { num += w * z; den += w; fired.push({ i, c, z, w }); }
+  });
+  fired.forEach(f => f.share = f.w / den);
+  fired.sort((a, b) => b.w * b.z - a.w * a.z);
+  return { index: den ? num / den : 0, fired, den };
+}
+
+const grade = v => v <= 20 ? "A" : v <= 40 ? "B" : v <= 60 ? "C" : v <= 80 ? "D" : "E";</code></pre>
+    </details>
+  </div>
+</section>
+
+<!-- Retro Konser -->
+<section class="project" id="konser">
+  <div class="wrap project-head">
+    <div>
+      <h3>Retro Konser Simülatörü</h3>
+      <p class="context">Kişisel proje, 2026. Windows masaüstü uygulaması.</p>
+      <p>Piksel sanat bir sahnede, müziği tarayıcının ses motoruyla anında sentezleyen ve animasyonu müziğin zamanına kilitleyen küçük bir konser. Arayüz Windows 95 penceresi görünümünde.</p>
+      <ul class="did">
+        <li>C# (.NET 8) ile, web arayüzünü WebView2 içinde açan ince bir masaüstü kabuğu yazdım. Tüm HTML, JS ve görseller exe'nin içine gömülü, dışarıda dosya yok.</li>
+        <li>Davul, gitar, bas ve solo seslerini Web Audio ile sentezleyen, 64 adımlık bir sequencer kurdum.</li>
+        <li>Görseller ses saatinden türetiliyor; tempo değişse de animasyon ritimden kopmuyor.</li>
+      </ul>
+      <ul class="tech"><li>C#</li><li>.NET 8</li><li>WinForms</li><li>WebView2</li><li>JavaScript</li><li>Canvas</li><li>Web Audio API</li></ul>
+    </div>
+    <div class="stack">
+      <figure>
+        <img src="img/retro-konser.webp" alt="Gece, deniz kenarında ışıklandırılmış piksel sanat konser sahnesi" style="border:1.5px solid var(--ink)" loading="lazy" width="1634" height="974">
+        <figcaption>Şekil 4. Sahne: ay, deniz feneri ve renkli spot ışıkları.</figcaption>
+      </figure>
+      <figure>
+        <div class="frame">
+          <svg viewBox="0 0 640 190" role="img" aria-label="Uygulama mimarisi: C# kabuğu gömülü kaynakları WebView2'ye sunar, JavaScript modülleri sırayla yüklenir">
+            <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#142338"/></marker></defs>
+            <rect x="4" y="10" width="200" height="170" fill="#F8FAFB" stroke="#142338" stroke-width="1.5"/>
+            <text x="18" y="36" font-size="14" font-weight="700" fill="#142338">Uygulama.exe (C#)</text>
+            <rect x="18" y="52" width="172" height="52" fill="#fff" stroke="#5E6E82"/>
+            <text x="104" y="74" font-size="12.5" text-anchor="middle" fill="#142338">Gömülü kaynaklar</text><text x="104" y="92" font-size="12" text-anchor="middle" fill="#5E6E82">web/** (HTML, JS, PNG)</text>
+            <rect x="18" y="116" width="172" height="52" fill="#F2B705" stroke="#142338"/>
+            <text x="104" y="138" font-size="12.5" text-anchor="middle" font-weight="700" fill="#142338">WebResourceRequested</text><text x="104" y="156" font-size="12" text-anchor="middle" fill="#142338">URL yolu → kaynak</text>
+            <path d="M104 104V112" stroke="#142338" stroke-width="1.5" marker-end="url(#a3)"/>
+            <path d="M190 142H250" stroke="#142338" stroke-width="1.6" marker-end="url(#a3)"/>
+            <rect x="254" y="10" width="382" height="170" fill="#142338"/>
+            <text x="270" y="36" font-size="14" font-weight="700" fill="#F8FAFB">WebView2</text>
+            <g font-size="12.5" text-anchor="middle" fill="#142338">
+              <rect x="270" y="60" width="62" height="34" fill="#F8FAFB"/><text x="301" y="82">scene</text>
+              <rect x="342" y="60" width="62" height="34" fill="#F8FAFB"/><text x="373" y="82">band</text>
+              <rect x="414" y="60" width="62" height="34" fill="#F8FAFB"/><text x="445" y="82">songs</text>
+              <rect x="486" y="60" width="62" height="34" fill="#F2B705"/><text x="517" y="82" font-weight="700">audio</text>
+              <rect x="558" y="60" width="62" height="34" fill="#F8FAFB"/><text x="589" y="82">ui</text>
+            </g>
+            <text x="270" y="122" font-size="12" fill="#C9D3DE">Yükleme sırası soldan sağa, ortak global kapsam.</text>
+            <text x="270" y="146" font-size="12" fill="#C9D3DE">frame() adım numarasını ses saatinden hesaplar:</text>
+            <text x="270" y="166" font-size="12.5" fill="#F2B705" font-family="JetBrains Mono, monospace">(ac.currentTime − startT) / adım</text>
+          </svg>
+        </div>
+        <figcaption>Şekil 5. Mimari: ince C# kabuğu, davranışın tamamı JavaScript'te.</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="wrap">
+    <details class="code">
+      <summary>Lookahead sequencer <span>JavaScript</span></summary>
+      <p class="code-note">setInterval zamanlaması kaymaya açık olduğu için notalar doğrudan çalınmıyor; her 25 ms'de bir sonraki 120 ms içindeki adımlar ses saatine göre önceden planlanıyor.</p>
+<pre><code class="language-javascript">function scheduler() {
+  while (nextTime < ac.currentTime + 0.12) {
+    playStep(nextStep, nextTime);
+    nextTime += stepDur();
+    nextStep++;
+  }
+}
+
+function soundOn() {
+  if (!ac) initAudio();
+  applyVolume();
+  ac.resume();
+  startT = ac.currentTime + 0.06; nextTime = startT; nextStep = 0;
+  clearInterval(timer); timer = setInterval(scheduler, 25); scheduler();
+  playing = true; updSnd();
+}
+
+function playStep(i, t) {
+  const tr = TRACKS[trackKey];
+  const s = i % 16, idx64 = i % 64, sd = stepDur();
+  if (tr.kick[s]) sKick(t);
+  if (tr.snare[s]) sSnare(t);
+  if (crashAt(i)) sCrash(t); else if (s % 2 === 0) sHat(t);
+  const E2 = 82.41;
+  const r = tr.riff[idx64];
+  if (r >= 0) {                       // -1 bir önceki notayı uzatır
+    let len = 1; while (len < 8 && tr.riff[(idx64 + len) % 64] === -1) len++;
+    sGuitar(t, E2 * Math.pow(2, r / 12), len * sd * 0.95);
+  }
+  // ... bas ve solo aynı mantıkla
+}</code></pre>
+    </details>
+    <details class="code">
+      <summary>Gömülü kaynakları WebView2'ye sunmak <span>C#</span></summary>
+      <p class="code-note">Dosyaları diske çıkarmadan, WebView2'nin her isteğini yakalayıp exe içindeki kaynaktan yanıtlıyor. Böylece NavigateToString'in 2 MB sınırı da ortadan kalktı.</p>
+<pre><code class="language-csharp">core.AddWebResourceRequestedFilter(Host + "*", CoreWebView2WebResourceContext.All);
+core.WebResourceRequested += (_, e) => e.Response = ServeEmbedded(core.Environment, e.Request.Uri);
+core.Navigate(Host + "index.html");
+
+// "https://uygulama.example/js/ui.js?x" -> gömülü "web/js/ui.js"
+private static CoreWebView2WebResourceResponse ServeEmbedded(CoreWebView2Environment env, string uri)
+{
+    string path = new Uri(uri).AbsolutePath.TrimStart('/');
+    if (path.Length == 0) path = "index.html";
+    string name = "web/" + Uri.UnescapeDataString(path);
+
+    Stream? stream = Resources.TryGetValue(name, out string? res)
+        ? Assembly.GetExecutingAssembly().GetManifestResourceStream(res)
+        : null;
+    if (stream == null)
+        return env.CreateWebResourceResponse(null, 404, "Not Found", "");
+
+    MimeTypes.TryGetValue(Path.GetExtension(name), out string? mime);
+    return env.CreateWebResourceResponse(stream, 200, "OK",
+        "Content-Type: " + (mime ?? "application/octet-stream"));
+}</code></pre>
+    </details>
+  </div>
+</section>
+
+<!-- İKA -->
+<section class="project" id="ika">
+  <div class="wrap project-head">
+    <div>
+      <h3>İnsansız Kara Aracı</h3>
+      <p class="context">Takım projesi. Elektronik ve yazılım.</p>
+      <p>Fırçasız (BLDC) motorlarla hareket eden bir kara aracı. Arduino aracın beyni, ODrive ise motorları süren ve hızı kendi içinde kapalı döngüyle tutan sürücü.</p>
+      <ul class="did">
+        <li>BLDC motorların hızını ODrive ile, encoder geri beslemeli kapalı döngüde kontrol ettim.</li>
+        <li>Arduino ile ODrive arasında UART haberleşmesi kurup aracı ileri ve geri hareket ettirdim.</li>
+        <li>Güç dağıtımı, motor fazları, encoder ve fren direnci bağlantılarında çalıştım.</li>
+      </ul>
+      <ul class="tech"><li>Arduino (C++)</li><li>ODrive</li><li>odrivetool</li><li>UART</li><li>BLDC</li></ul>
+    </div>
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 640 300" role="img" aria-label="Bağlantı şeması: batarya ODrive'ı besler, ODrive motorları sürer, encoder geri bildirim verir, Arduino UART ile komut gönderir">
+          <defs><marker id="a4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#142338"/></marker></defs>
+          <g font-size="14" fill="#142338" text-anchor="middle">
+            <rect x="20" y="30" width="140" height="60" fill="#F8FAFB" stroke="#142338" stroke-width="1.5"/><text x="90" y="58" font-weight="700">Batarya</text><text x="90" y="76" font-size="12" fill="#5E6E82">sigortalı, kalın kablo</text>
+            <rect x="20" y="200" width="140" height="60" fill="#F8FAFB" stroke="#142338" stroke-width="1.5"/><text x="90" y="228" font-weight="700">Arduino</text><text x="90" y="246" font-size="12" fill="#5E6E82">hız komutları</text>
+            <rect x="250" y="100" width="150" height="110" fill="#F2B705" stroke="#142338" stroke-width="1.5"/><text x="325" y="150" font-weight="700">ODrive</text><text x="325" y="170" font-size="12">kapalı döngü hız</text>
+            <rect x="490" y="40" width="130" height="60" fill="#142338"/><text x="555" y="75" font-weight="700" fill="#F8FAFB">BLDC motor ×2</text>
+            <rect x="490" y="200" width="130" height="60" fill="#F8FAFB" stroke="#142338" stroke-width="1.5"/><text x="555" y="228" font-weight="700">Encoder</text><text x="555" y="246" font-size="12" fill="#5E6E82">konum geri bildirimi</text>
+            <rect x="250" y="250" width="150" height="40" fill="#fff" stroke="#5E6E82" stroke-dasharray="4 3"/><text x="325" y="275" font-size="12.5">Fren direnci</text>
+          </g>
+          <g stroke="#142338" stroke-width="1.6" fill="none">
+            <path d="M160 60H210V130H246" marker-end="url(#a4)"/>
+            <path d="M400 130H440V70H486" marker-end="url(#a4)"/>
+            <path d="M490 230H404" marker-end="url(#a4)"/>
+            <path d="M160 226H210V180H246" marker-end="url(#a4)"/><path d="M246 192H220V238H164" marker-end="url(#a4)"/>
+            <path d="M325 210V246"/>
+          </g>
+          <g font-size="12" fill="#5E6E82">
+            <text x="168" y="52">DC+ / DC−</text><text x="446" y="124">3 faz</text>
+            <text x="420" y="222">A / B / Z</text><text x="20" y="290">UART TX ↔ RX, ortak GND</text>
+          </g>
+        </svg>
+      </div>
+      <figcaption>Şekil 6. Bağlantı şeması. Arduino "ne yapılsın" der, ODrive bunu encoder geri bildirimiyle kendisi sağlar. İki kartın GND'si ortak olmak zorunda.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- SQL -->
+<section class="project" id="sql">
+  <div class="wrap project-head">
+    <div>
+      <h3>SQL çalışmaları <span class="status">Devam ediyor</span></h3>
+      <p class="context">8 haftalık, günde bir saatlik öğrenme programı. MySQL.</p>
+      <p>Hedefim boş bir editörde sorguyu yardım almadan yazabilmek. Bunun için kendime kurallar koydum: sorguları kendim yazıyorum, haftalık testleri kapalı ve süreli yapıyorum, yaptığım hataları ayrı bir listede tutuyorum. Her gün yazdıklarım GitHub'a yükleniyor.</p>
+      <ul class="did">
+        <li>Altı tablolu bir şirket veritabanı üzerinde çalışıyorum: departmanlar, çalışanlar, müşteriler, ürünler, siparişler.</li>
+        <li>Plan SELECT ve filtrelemeden başlayıp JOIN, alt sorgular, pencere fonksiyonları, index ve transaction'a kadar gidiyor.</li>
+      </ul>
+      <ul class="tech"><li>MySQL</li><li>MySQL Workbench</li><li>İlişkisel modelleme</li></ul>
+      <a class="live" href="https://github.com/KutaySerhat/SQL-Learning" target="_blank" rel="noopener">İlerlemeyi GitHub'da gör</a>
+    </div>
+    <figure>
+      <div class="frame">
+        <svg viewBox="0 0 640 300" role="img" aria-label="Varlık ilişki şeması: departmanlar, çalışanlar, müşteriler, siparişler, sipariş detay, ürünler">
+          <g font-size="13" fill="#142338">
+            <g><rect x="20" y="20" width="160" height="78" fill="#F8FAFB" stroke="#142338" stroke-width="1.5"/><rect x="20" y="20" width="160" height="26" fill="#142338"/><text x="30" y="38" fill="#F8FAFB" font-weight="700">departmanlar</text><text x="30" y="66">dep_id (PK)</text><text x="30" y="86" fill="#5E6E82">dep_adi, sehir</text></g>
+            <g><rect x="20" y="170" width="160" height="110" fill="#F8FAFB" stroke="#142338" stroke-width="1.5"/><rect x="20" y="170" width="160" height="26" fill="#142338"/><text x="30" y="188" fill="#F8FAFB" font-weight="700">calisanlar</text><text x="30" y="216">calisan_id (PK)</text><text x="30" y="236">dep_id (FK)</text><text x="30" y="256">yonetici_id (FK)</text><text x="30" y="274" fill="#5E6E82">maas, unvan…</text></g>
+            <g><rect x="240" y="20" width="160" height="78" fill="#F8FAFB" stroke="#142338" stroke-width="1.5"/><rect x="240" y="20" width="160" height="26" fill="#142338"/><text x="250" y="38" fill="#F8FAFB" font-weight="700">musteriler</text><text x="250" y="66">musteri_id (PK)</text><text x="250" y="86" fill="#5E6E82">ad, sehir, email</text></g>
+            <g><rect x="240" y="170" width="160" height="110" fill="#F2B705" stroke="#142338" stroke-width="1.5"/><rect x="240" y="170" width="160" height="26" fill="#142338"/><text x="250" y="188" fill="#F8FAFB" font-weight="700">siparisler</text><text x="250" y="216">siparis_id (PK)</text><text x="250" y="236">musteri_id (FK)</text><text x="250" y="256">calisan_id (FK)</text><text x="250" y="274">tarih, durum</text></g>
+            <g><rect x="460" y="170" width="160" height="110" fill="#F8FAFB" stroke="#142338" stroke-width="1.5"/><rect x="460" y="170" width="160" height="26" fill="#142338"/><text x="470" y="188" fill="#F8FAFB" font-weight="700">siparis_detay</text><text x="470" y="216">siparis_id (PK, FK)</text><text x="470" y="236">urun_id (PK, FK)</text><text x="470" y="256" fill="#5E6E82">adet, birim_fiyat</text></g>
+            <g><rect x="460" y="20" width="160" height="78" fill="#F8FAFB" stroke="#142338" stroke-width="1.5"/><rect x="460" y="20" width="160" height="26" fill="#142338"/><text x="470" y="38" fill="#F8FAFB" font-weight="700">urunler</text><text x="470" y="66">urun_id (PK)</text><text x="470" y="86" fill="#5E6E82">kategori, fiyat, stok</text></g>
+          </g>
+          <g stroke="#142338" stroke-width="1.5" fill="none">
+            <path d="M100 98V170"/><path d="M180 236H240"/><path d="M320 98V170"/><path d="M400 225H460"/><path d="M540 98V170"/>
+            <path d="M20 256H8V216H20" stroke-dasharray="4 3"/>
+          </g>
+          <g font-size="12" fill="#5E6E82"><text x="106" y="140">1 — n</text><text x="186" y="228">1 — n</text><text x="326" y="140">1 — n</text><text x="406" y="217">1 — n</text><text x="546" y="140">1 — n</text></g>
+        </svg>
+      </div>
+      <figcaption>Şekil 7. Pratik veritabanının şeması. Kesikli çizgi, her çalışanın yöneticisini gösteren öz-ilişki.</figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <details class="code">
+      <summary>Çalışanlar tablosu <span>SQL</span></summary>
+      <p class="code-note">Kısıtlar veriyi daha kayıt aşamasında korur: benzersiz e-posta, pozitif maaş ve kendi tablosuna dönen yönetici anahtarı.</p>
+<pre><code class="language-sql">CREATE TABLE calisanlar (
+  calisan_id   SMALLINT UNSIGNED PRIMARY KEY,
+  ad           VARCHAR(30) NOT NULL,
+  soyad        VARCHAR(30) NOT NULL,
+  email        VARCHAR(60) NOT NULL UNIQUE,
+  telefon      CHAR(11) UNIQUE,
+  unvan        VARCHAR(40) NOT NULL,
+  dep_id       TINYINT UNSIGNED,
+  yonetici_id  SMALLINT UNSIGNED,
+  maas         DECIMAL(10,2) NOT NULL CHECK (maas > 0),
+  ise_giris    DATE NOT NULL,
+  FOREIGN KEY (dep_id) REFERENCES departmanlar(dep_id),
+  FOREIGN KEY (yonetici_id) REFERENCES calisanlar(calisan_id)
+);</code></pre>
+    </details>
+  </div>
+</section>
+
+<!-- Gömülü atölye -->
+<section class="project" id="atolye">
+  <div class="wrap">
+    <h3 class="section-h">Gömülü atölye</h3>
+    <p class="context">Mikrodenetleyicilerle yaptığım küçük donanım projeleri.</p>
+    <div class="minor">
+      <div><h4>Robot yüz anahtarlığı</h4><p>XIAO ESP32-C3 ve 0,96" OLED ekranla animasyonlu robot yüzü gösteren cep boyu cihaz. I²C, Arduino IDE.</p></div>
+      <div><h4>Mini RC yarış arabası <span class="status">Devam ediyor</span></h4><p>Oyuncak arabaları ESP32-C3, DRV8833 motor sürücü ve ESP-NOW kumandayla 3D baskı şasili RC araca dönüştürme.</p></div>
+      <div><h4>Gece görüş cihazı <span class="status">Devam ediyor</span></h4><p>ESP32 tabanlı, karanlıkta görüntü alan bir kamera cihazı. Kamera testi aşamasında.</p></div>
+      <div><h4>Cep synthesizer</h4><p>C ile kare dalga üreterek melodi çalan programdan, tuş matrisli ve ESP32 tabanlı bir synth'e geçiş planı.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Akademik -->
+<section class="project" id="akademik">
+  <div class="wrap">
+    <h3 class="section-h">Akademik çalışmalar</h3>
+    <div class="minor">
+      <div><h4>Eşzamanlı veri işleme</h4><p>Python'da threading ve multiprocessing ile sensör verisini eş zamanlı işleme; mutex, semafor ve kilitlerle race condition çözümleri.</p></div>
+      <div><h4>Veri yapıları ve algoritmalar</h4><p>C# ile bağlı liste, yığın, kuyruk ve ağaç implementasyonları; Big O ile karmaşıklık analizi.</p></div>
+      <div><h4>Nesne yönelimli programlama</h4><p>C# ve Python'da kalıtım, polimorfizm ve SOLID prensipleriyle sınıf tasarımı.</p></div>
+      <div><h4>Mantıksal devre tasarımı</h4><p>Lojik kapı simülasyonları, flip-flop yapıları ve temel işlemci mimarisi.</p></div>
     </div>
 
-    <h2 class="section-title system">Sistem Programlama ve Eşzamanlılık</h2>
-    <div class="grid">
-        <div class="card">
-            <span class="badge">MULTI-THREADING</span>
-            <h3>Concurrent Data Processing</h3>
-            <p>Python'da threading ve multiprocessing modülleri kullanarak sensör verilerinin eş zamanlı işlenmesi üzerine teknik çalışmalar yürütüyorum.</p>
-        </div>
-        <div class="card">
-            <span class="badge">SYSTEM ARCH</span>
-            <h3>Thread Synchronization</h3>
-            <p>Mutex, Semaphore ve lock mekanizmaları ile Race Condition problemlerinin çözümü ve veri tutarlılığı senaryoları üzerine çalışmalar.</p>
-        </div>
-    </div>
+    <h3 class="section-h" style="margin-top:64px">Beceriler</h3>
+    <dl class="skills">
+      <dt>Programlama</dt><dd>C, C++, C#, Python, JavaScript, HTML/CSS</dd>
+      <dt>Otonom sistemler</dt><dd>Sabit kanat İHA görev yazılımı, gerçek zamanlı veri işleme, SITL</dd>
+      <dt>Gömülü sistemler</dt><dd>Arduino, ESP32 / ESP32-C3, I²C, UART, ESP-NOW, ODrive, DRV8833</dd>
+      <dt>Web ve masaüstü</dt><dd>PWA, Canvas, Web Audio API, .NET 8, WinForms, WebView2</dd>
+      <dt>Veritabanı</dt><dd>MySQL, ilişkisel modelleme</dd>
+      <dt>Araçlar</dt><dd>Git, GitHub, GitHub Pages, Linux, MySQL Workbench</dd>
+    </dl>
+  </div>
+</section>
 
-    <h2 class="section-title academic">Akademik Çalışmalar ve Temeller</h2>
-    <div class="grid">
-        <div class="card">
-            <span class="badge">C# / OOP / ALGORITHMS</span>
-            <h3>Veri Yapıları ve Algoritmalar</h3>
-            <p>Linked List, Stack, Queue ve Tree yapılarının C# ile implementasyonu. Karmaşıklık analizi (Big O) ve algoritma verimliliği çalışmaları.</p>
-        </div>
-        <div class="card">
-            <span class="badge">DIGITAL DESIGN</span>
-            <h3>Mantıksal Devre Tasarımları</h3>
-            <p>Logic Gate simülasyonları, flip-flop yapıları ve temel işlemci mimarisi üzerine kurumsal ve pratik devre tasarımları.</p>
-        </div>
-        <div class="card">
-            <span class="badge">C# / PYTHON / SOLID</span>
-            <h3>Nesne Yönelimli Programlama</h3>
-            <p>Sınıf yapıları, kalıtım (inheritance), polimorfizm ve SOLID prensiplerini uyguladığım yazılım mimarileri geliştirme süreçleri.</p>
-        </div>
-    </div>
-
-</div>
+</main>
 
 <footer>
-    <div class="container">
-        <p>&copy; 2026 Kutay Serhat Öztürk | <a href="https://kutayserhat.dev" style="color: inherit; text-decoration: none;">kutayserhat.dev</a></p>
-    </div>
+  <div class="wrap">
+    <p class="big">Birlikte bir şey yapalım.</p>
+    <nav class="links" aria-label="İletişim">
+      <a href="mailto:iletisim@kutayserhat.dev">iletisim@kutayserhat.dev</a>
+      <a href="https://github.com/KutaySerhat" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/kutayserhat-ozturk" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+    <small>© 2026 Kutay Serhat Öztürk</small>
+  </div>
 </footer>
 
+<script src="js/highlight.min.js"></script>
+<script>
+try { hljs.highlightAll(); } catch (e) {}
+</script>
 </body>
 </html>
